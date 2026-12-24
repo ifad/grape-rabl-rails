@@ -52,7 +52,8 @@ module Grape
       end
 
       def compute_namespace(endpoint)
-        namespace = endpoint.namespace_stackable(:namespace).inject([]) do |result, ns|
+        # Grape 3 removed Endpoint#namespace_stackable; this reads the same setting
+        namespace = endpoint.inheritable_setting.namespace_stackable[:namespace].inject([]) do |result, ns|
           result.tap do
             result << (ns.options[:rabl] || ns.space.sub(/\/:\w+/, ''))
           end
